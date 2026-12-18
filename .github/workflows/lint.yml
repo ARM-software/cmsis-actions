@@ -5,6 +5,9 @@ on:
     branches: main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Run linter
@@ -17,7 +20,8 @@ jobs:
         uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
       
       - name: Markdown lint
-        uses: articulate/actions-markdownlint@17b8abe7407cd17590c006ecc837c35e1ac3ed83 # v1.1.0
-        with:  
-          files: '**/*.md'
-          ignore: node_modules
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: |
+            **/*.md
+            #node_modules
